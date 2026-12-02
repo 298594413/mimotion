@@ -381,6 +381,11 @@ if __name__ == "__main__":
         exit(1)
 
     # region 初始化参数
+    # WECOM_KEY 兼容：允许填完整 webhook URL，自动提取 key 部分
+    wecom_raw = config.get('WECOM_KEY') or config.get('PUSH_WECHAT_WEBHOOK_KEY') or ''
+    if 'key=' in wecom_raw:
+        wecom_raw = wecom_raw.split('key=')[-1].strip()
+    config['PUSH_WECHAT_WEBHOOK_KEY'] = wecom_raw
     # 创建推送配置对象
     push_config = push_util.PushConfig(
         push_plus_token=config.get('PUSH_PLUS_TOKEN'),
